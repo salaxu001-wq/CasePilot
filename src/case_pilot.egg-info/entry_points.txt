@@ -1,0 +1,2 @@
+[console_scripts]
+casepilot = casepilot.cli:app

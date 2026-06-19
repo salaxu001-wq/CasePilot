@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "case-pilot"
+version = "0.1.0"
+description = "Feishu bot that reads PRD docs and generates reviewed test cases."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=0.2.70",
+  "openai>=1.59.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "lark-oapi>=1.4.0",
+  "typer>=0.15.1",
+  "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+]
+
+[project.scripts]
+casepilot = "casepilot.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
